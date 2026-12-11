@@ -1,0 +1,22 @@
+name: Theme readability or highlighting problem
+description: Report a reproducible color or readability issue.
+body:
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Theme and VS Code versions, OS, font/zoom, language extension/version, semantic highlighting setting.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+      description: Minimal code sample, steps, expected and actual appearance. Remove private data.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshot and token scopes
+      description: Attach a screenshot and output from Developer Inspect Editor Tokens and Scopes if available.

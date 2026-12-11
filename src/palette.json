@@ -1,0 +1,22 @@
+{
+  "background": "#151B24",
+  "surface": "#1D2633",
+  "border": "#1B2028",
+  "selection": "#29374B",
+  "foreground": "#E7EDFF",
+  "variable": "#E7EDFF",
+  "muted": "#A5B0C8",
+  "uiText": "#BBC8E3",
+  "punctuation": "#B7C2DB",
+  "accent": "#A897FF",
+  "property": "#72BEFF",
+  "keyword": "#BB9CFF",
+  "control": "#FF91CB",
+  "string": "#AAE874",
+  "number": "#FFB36B",
+  "function": "#69E1D4",
+  "type": "#F1D978",
+  "error": "#FF8792",
+  "warning": "#E8BB65",
+  "searchBackground": "#40391F"
+}

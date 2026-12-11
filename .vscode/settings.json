@@ -1,0 +1,7 @@
+{
+  "workbench.colorTheme": "Velmori Deep",
+  "workbench.preferredDarkColorTheme": "Velmori Deep",
+  "workbench.preferredLightColorTheme": "Velmori Light",
+  "editor.fontFamily": "'Dank Mono', Consolas, 'Courier New', monospace",
+  "editor.semanticHighlighting.enabled": "configuredByTheme"
+}

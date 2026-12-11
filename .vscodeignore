@@ -1,0 +1,15 @@
+.vscode/**
+.github/**
+src/**
+scripts/**
+samples/**
+docs/**
+artifacts/**
+node_modules/**
+package-lock.json
+release-readiness.json
+*.code-workspace
+.gitignore
+.gitattributes
+.prettierignore
+**/*.vsix

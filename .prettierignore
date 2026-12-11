@@ -1,0 +1,5 @@
+node_modules/
+artifacts/
+themes/
+docs/
+src/vendor/

@@ -1,0 +1,69 @@
+{
+  "name": "velmori-theme",
+  "displayName": "Velmori",
+  "description": "JavaScript-first Deep and Quiet Light-based color themes with vivid syntax colors and italic identifiers.",
+  "preview": true,
+  "version": "0.0.14",
+  "publisher": "tuaninhit",
+  "author": "tuaninhit",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ntm204/velmori.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ntm204/velmori/issues"
+  },
+  "homepage": "https://github.com/ntm204/velmori#readme",
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=22"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark",
+    "light",
+    "color-theme",
+    "javascript"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test scripts/color-math.test.mjs",
+    "audit:colors": "node scripts/audit-colors.mjs",
+    "vscode:prepublish": "npm run build && npm run check && npm test && npm run audit:colors",
+    "package": "vsce package --no-dependencies --githubBranch main --out artifacts/",
+    "release:check": "node scripts/release-check.mjs",
+    "qa:local": "node scripts/qa-local.mjs",
+    "format:check": "prettier --check scripts/*.mjs src/*.mjs src/*.json package.json .vscode/*.json"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1",
+    "prettier": "3.10.2",
+    "vscode-oniguruma": "2.0.1",
+    "vscode-textmate": "9.4.1"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "11.0.12"
+    }
+  },
+  "contributes": {
+    "themes": [
+      {
+        "label": "Velmori Light",
+        "path": "./themes/light-color-theme.json",
+        "uiTheme": "vs"
+      },
+      {
+        "label": "Velmori Deep",
+        "path": "./themes/deep-color-theme.json",
+        "uiTheme": "vs-dark"
+      }
+    ]
+  }
+}

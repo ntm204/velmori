@@ -1,0 +1,11 @@
+{
+  "folders": [{ "path": "samples/javascript" }],
+  "settings": {
+    "workbench.colorTheme": "Velmori Deep",
+    "workbench.preferredDarkColorTheme": "Velmori Deep",
+    "workbench.preferredLightColorTheme": "Velmori Light",
+    "window.autoDetectColorScheme": false,
+    "editor.fontFamily": "'Dank Mono', Consolas, monospace",
+    "editor.semanticHighlighting.enabled": "configuredByTheme"
+  }
+}

@@ -1,0 +1,43 @@
+[
+  {
+    "id": "light",
+    "type": "light",
+    "label": "Velmori Light",
+    "path": "./themes/light-color-theme.json",
+    "overrides": {
+      "background": "#F5F5F5",
+      "surface": "#F2F2F2",
+      "selection": "#E1E6EE",
+      "searchBackground": "#BF9CAC",
+      "border": "#C9D0D9",
+      "foreground": "#242936",
+      "muted": "#505865",
+      "uiText": "#464B53",
+      "punctuation": "#505968",
+      "accent": "#6500CC",
+      "property": "#005CB5",
+      "keyword": "#0044C4",
+      "control": "#A60074",
+      "string": "#00623B",
+      "number": "#9A3D00",
+      "function": "#AD0048",
+      "type": "#855600",
+      "error": "#A01028",
+      "warning": "#624000",
+      "variable": "#6200C8"
+    }
+  },
+  {
+    "id": "deep",
+    "type": "dark",
+    "label": "Velmori Deep",
+    "path": "./themes/deep-color-theme.json",
+    "overrides": {
+      "background": "#0C0E12",
+      "surface": "#111419",
+      "border": "#1B2028",
+      "selection": "#252F40",
+      "searchBackground": "#3B301C"
+    }
+  }
+]

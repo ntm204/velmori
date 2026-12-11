@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Preview theme",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}",
+        "--disable-extensions",
+        "--user-data-dir=${workspaceFolder}/artifacts/preview-profile",
+        "${workspaceFolder}/velmori-preview.code-workspace"
+      ],
+      "preLaunchTask": "Build theme"
+    }
+  ]
+}
