@@ -1,6 +1,6 @@
 // Copyright (c) 2026 tuaninhit. All rights reserved.
 import assert from "node:assert/strict";
-import { readFile, access, readdir } from "node:fs/promises";
+import { readFile, access, readdir, stat } from "node:fs/promises";
 import { contrast } from "./color-math.mjs";
 import { workbenchColors } from "../src/workbench.mjs";
 const root = new URL("../", import.meta.url);
@@ -47,6 +47,13 @@ assert(
 assert.equal(manifest.author, "tuaninhit");
 await access(new URL("LICENSE", root));
 await access(new URL("THIRD-PARTY-NOTICES.txt", root));
+if (manifest.icon) {
+  const icon = await stat(new URL(manifest.icon, root));
+  assert(
+    icon.isFile() && icon.size <= 1024 * 1024,
+    "Marketplace icon must not exceed 1024 KB",
+  );
+}
 for (const [role, color] of Object.entries(p))
   assert(/^#[\da-f]{6}$/i.test(color), role);
 for (const entry of manifest.contributes.themes) {
