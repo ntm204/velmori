@@ -33,7 +33,9 @@ Source edits belong in src/. Run build to update themes/. F5 opens an Extension 
 
 ## Highlighting model
 
-Bindings, parameters, functions and methods are italic. Properties and class/type names are upright; control-flow words are bold. Callable declaration, invocation and callback references share a role. TextMate scopes provide lexical colors; semantic tokens refine symbol roles using project information. Some constructor/callback colors can differ while the provider is loading.
+Comments, general keywords, word operators, JSX attributes and parameters are italic. Bindings, properties, functions, methods and class/type names are upright; control-flow words are bold. Parameters have their own color. Semantic tokens distinguish readonly bindings from non-readonly bindings (including let and var); this does not describe object mutability. Without semantic tokens, bindings share the lexical fallback color.
+
+Async functions and methods use an accent and underline when the language service emits the async modifier. The bundled service does not emit that modifier for every async arrow binding, so these retain the regular function color. JavaScript async selectors are scoped to JavaScript and do not recolor unrelated languages. JSX element tags and component names have separate colors. TextMate scopes provide lexical colors; semantic tokens refine symbol roles using project information. No fixed percentage of italic text is claimed.
 
 Light uses a readable selection background and preserves syntax foregrounds. Search matches have an explicit foreground. Normal light/dark themes do not rely on the high-contrast-only selection-foreground setting. Unused code retains its color and uses a border.
 
@@ -43,7 +45,7 @@ User settings, accessibility modes, CSS/opacity extensions, bracket-pair decorat
 
 Workbench layout borders are transparent in both variants. Editor, sidebar, panel/terminal, title bar and status bar use separate background roles. Region overrides are applied after the Quiet Light base. Focus, diagnostic, search and input indicators retain their colors. Native OS window frames and borders drawn inside third-party webviews are outside the theme's control. macOS and Windows require visual QA; no CSS injection is used.
 
-32 TextMate probes per variant cover bindings, properties/object keys, functions/methods, classes, literals, templates/escapes, destructuring, control flow and punctuation. Semantic probes cover declaration/reference roles, modifiers and callbacks. The 1,000-file study is documented in RESEARCH.md and CORPUS-1000.md; it is not part of every build.
+35 TextMate probes per variant cover bindings, properties/object keys, functions/methods, classes, literals, templates/escapes, destructuring, control flow and punctuation. Semantic probes cover declaration/reference roles, modifiers and callbacks. The 1,000-file study is documented in RESEARCH.md and CORPUS-1000.md; it is not part of every build.
 
 Contrast audits model 29 backgrounds in Light, 38 in Deep and 15 UI text pairs per variant. Syntax pairs require at least 4.5:1. Active-list text and generic error text also require at least 4.5:1. Cyan and magenta terminal roles use dedicated hues and are checked against the terminal background. Alpha stacking is an sRGB approximation. ANSI foreground/background combinations, renderer differences and accessibility require manual testing; no complete WCAG certification is claimed.
 

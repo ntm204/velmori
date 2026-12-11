@@ -1,6 +1,6 @@
 # Velmori
 
-Two expressive color themes for JavaScript. Clear syntax, italic identifiers and a clean workbench.
+Two color themes for JavaScript, with distinct parameter and binding colors, selective italics and a borderless workbench.
 
 ### Deep
 

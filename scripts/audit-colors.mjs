@@ -16,20 +16,26 @@ for (const variant of variants) {
   const syntaxRoles = [
     "foreground",
     "variable",
+    "mutableVar",
+    "parameter",
     "muted",
+    "comment",
     "punctuation",
     "keyword",
     "control",
     "string",
     "number",
     "function",
+    "asyncFn",
     "property",
     "type",
     "error",
   ];
-  // Deep intentionally shares foreground and variable colors; italic distinguishes bindings.
+  // Some neutral roles intentionally share a color.
   const uniqueRoles = syntaxRoles.filter(
-    (role) => role !== "variable" || p.variable !== p.foreground,
+    (role) =>
+      (role !== "variable" || p.variable !== p.foreground) &&
+      (role !== "comment" || p.comment !== p.muted),
   );
   assert.equal(
     new Set(uniqueRoles.map((role) => p[role])).size,

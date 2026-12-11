@@ -408,7 +408,7 @@ report +=
 for (const t of localTokens)
   report += `| ${t.name} | ${t.line} | ${t.type} | ${t.modifiers.join(", ")} |\n`;
 report +=
-  "\n`.map(label)` in the actual local fixture: map=method; label=function at declaration and callback reference. Both intentionally use callable color/italic. Parentheses, dot and semicolon are punctuation, not part of the function name. This is not evidence of a class-color conflict. A callback passed as a value is still a function symbol, even without `label()` syntax.\n\n";
+  "\n`.map(label)` in the actual local fixture: map=method; label=function at declaration and callback reference. Both intentionally use the callable color and upright style. Parentheses, dot and semicolon are punctuation, not part of the function name. This is not evidence of a class-color conflict. A callback passed as a value is still a function symbol, even without `label()` syntax.\n\n";
 for (let vi = 0; vi < themes.length; vi++) {
   report += `## ${themes[vi].label}: most frequent lexical → semantic color changes\n\n| Transition | Count |\n| --- | ---: |\n`;
   for (const [key, count] of Object.entries(stats.transitions[vi])

@@ -19,8 +19,8 @@ Quyết định theo tác vụ:
 | Tác vụ | Nhóm cần rõ | Thiết kế |
 | --- | --- | --- |
 | Theo nhánh thực thi | if/return/throw/await | Control có màu riêng và đậm |
-| Tìm thao tác/callback | Function và method | Cùng màu callable, italic; giữ nhất quán khai báo/tham chiếu |
-| Theo dữ liệu | Binding/parameter/property | Biến italic; property màu riêng, chữ đứng |
+| Tìm thao tác/callback | Function và method | Cùng màu callable, chữ đứng; giữ nhất quán khai báo/tham chiếu |
+| Theo dữ liệu | Binding/parameter/property | Parameter italic; binding và property chữ đứng, có màu riêng |
 | Nhận ra class | Class/constructor sau semantic | Màu khác callable, chữ đứng |
 | Đọc literal/text | Số, boolean/null, string/template | Nhóm literal và string riêng; expression trong template không bị tô như string |
 | Đọc ý định | Comment/JSDoc | Neutral nhưng đủ tương phản, không giấu comment bằng opacity thấp |
@@ -80,7 +80,7 @@ Nguồn triển khai: [Color theme guide](https://code.visualstudio.com/api/exte
 | `label` trong `.map(label)` | function, readonly/local | #69E1D4 | #AD0048 | Function được truyền làm callback, không biến thành một giá trị thường |
 | `MemberStore` | class | #F1D978 | #855600 | Nhóm class riêng, chữ đứng |
 
-Hai tên `map` và `label` cùng màu là **có chủ đích và phù hợp semantic**, không phải class rule ghi đè. Method/function cùng nhóm callable, cùng italic. Dấu `.`, `(`, `)` và `;` có scope punctuation; bracket-pair colorization của VS Code có thể thêm màu theo độ lồng, độc lập với tên symbol.
+Hai tên `map` và `label` cùng màu là **có chủ đích và phù hợp semantic**, không phải class rule ghi đè. Method/function cùng nhóm callable, cùng chữ đứng. Dấu `.`, `(`, `)` và `;` có scope punctuation; bracket-pair colorization của VS Code có thể thêm màu theo độ lồng, độc lập với tên symbol.
 
 Trong ảnh, sự gần nhau về hue của `map` và `label` không chứng minh lỗi. Cú pháp `.map(label)` đã phân biệt method và đối số; việc callback cũng là function nên vẫn giữ nhận diện callable. Không sửa `label` thành màu variable chỉ vì nó nằm trong ngoặc, vì như vậy mất tính nhất quán giữa khai báo và tham chiếu. Chưa có thử nghiệm người dùng cho thấy tách màu callback/method tốt hơn.
 

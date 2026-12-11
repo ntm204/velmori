@@ -53,7 +53,7 @@ Pinned versions selected for reproducibility, not dependency recommendations. On
 | member | 40 | variable | readonly, local |
 | member | 41 | variable | readonly, local |
 
-`.map(label)` in the actual local fixture: map=method; label=function at declaration and callback reference. Both intentionally use callable color/italic. Parentheses, dot and semicolon are punctuation, not part of the function name. This is not evidence of a class-color conflict. A callback passed as a value is still a function symbol, even without `label()` syntax.
+`.map(label)` in the actual local fixture: map=method; label=function at declaration and callback reference. Both intentionally use the callable color and upright style. Parentheses, dot and semicolon are punctuation, not part of the function name. This is not evidence of a class-color conflict. A callback passed as a value is still a function symbol, even without `label()` syntax.
 
 ## Velmori Light: most frequent lexical → semantic color changes
 

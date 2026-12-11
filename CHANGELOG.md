@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.16
+
+- Separate colors for parameters, mutable bindings and async functions.
+- Italic comments, keywords, attributes and parameters; upright bindings and callables.
+- Underlined async functions and methods when identified by the language service.
+- Six bracket nesting colors and distinct JSX tag/component colors.
+
 ## 0.0.15
 
 - Velmori icon and matching Marketplace banner.

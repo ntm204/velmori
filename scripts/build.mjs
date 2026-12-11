@@ -17,10 +17,10 @@ await mkdir(new URL("artifacts/", root), { recursive: true });
 for (const variant of variants) {
   const p = { ...base, ...variant.overrides };
   const js = javascriptRules(p);
-  const token = (name, scope, foreground) => ({
+  const token = (name, scope, foreground, fontStyle = "") => ({
     name,
     scope,
-    settings: { foreground },
+    settings: fontStyle ? { foreground, fontStyle } : { foreground },
   });
   const theme = {
     $schema: "vscode://schemas/color-theme",
@@ -150,9 +150,9 @@ for (const variant of variants) {
       "editorBracketHighlight.foreground1": p.punctuation,
       "editorBracketHighlight.foreground2": p.property,
       "editorBracketHighlight.foreground3": p.type,
-      "editorBracketHighlight.foreground4": p.punctuation,
-      "editorBracketHighlight.foreground5": p.property,
-      "editorBracketHighlight.foreground6": p.type,
+      "editorBracketHighlight.foreground4": p.keyword,
+      "editorBracketHighlight.foreground5": p.function,
+      "editorBracketHighlight.foreground6": p.number,
       "editorBracketHighlight.unexpectedBracket.foreground": p.error,
       "terminal.background": p.background,
       "terminal.foreground": p.foreground,
@@ -180,11 +180,17 @@ for (const variant of variants) {
       "terminal.ansiBrightWhite": "#F2F5FA",
     },
     tokenColors: [
-      token("Comments", ["comment", "punctuation.definition.comment"], p.muted),
+      token(
+        "Comments",
+        ["comment", "punctuation.definition.comment"],
+        p.comment,
+        "italic",
+      ),
       token(
         "Keywords",
         ["keyword", "storage.type", "storage.modifier"],
         p.keyword,
+        "italic",
       ),
       token("Strings", ["string"], p.string),
       token(
@@ -213,8 +219,8 @@ for (const variant of variants) {
         ["variable.other.property", "support.type.property-name"],
         p.property,
       ),
-      token("Tags", ["entity.name.tag"], p.keyword),
-      token("Attributes", ["entity.other.attribute-name"], p.accent),
+      token("Tags", ["entity.name.tag"], p.property),
+      token("Attributes", ["entity.other.attribute-name"], p.accent, "italic"),
       token("Markdown headings", ["markup.heading"], p.accent),
       token("Markdown links", ["markup.underline.link"], p.type),
       token("Invalid", ["invalid"], p.error),
@@ -228,14 +234,15 @@ for (const variant of variants) {
       interface: p.type,
       struct: p.type,
       typeParameter: p.type,
-      parameter: p.foreground,
-      variable: p.foreground,
+      parameter: { foreground: p.parameter, italic: true },
+      variable: { foreground: p.mutableVar, italic: false },
+      "variable.readonly": { foreground: p.foreground, italic: false },
       property: p.property,
       enumMember: p.number,
-      function: p.function,
-      method: p.function,
-      keyword: p.keyword,
-      comment: p.muted,
+      function: { foreground: p.function, italic: false },
+      method: { foreground: p.function, italic: false },
+      keyword: { foreground: p.keyword, italic: true },
+      comment: { foreground: p.comment, italic: true },
       string: p.string,
       number: p.number,
       operator: p.foreground,

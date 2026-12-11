@@ -126,9 +126,9 @@
     "editorBracketHighlight.foreground1": "#B7C2DB",
     "editorBracketHighlight.foreground2": "#72BEFF",
     "editorBracketHighlight.foreground3": "#F1D978",
-    "editorBracketHighlight.foreground4": "#B7C2DB",
-    "editorBracketHighlight.foreground5": "#72BEFF",
-    "editorBracketHighlight.foreground6": "#F1D978",
+    "editorBracketHighlight.foreground4": "#BB9CFF",
+    "editorBracketHighlight.foreground5": "#69E1D4",
+    "editorBracketHighlight.foreground6": "#FFB36B",
     "editorBracketHighlight.unexpectedBracket.foreground": "#FF8792",
     "terminal.background": "#0F1217",
     "terminal.foreground": "#E7EDFF",
@@ -218,7 +218,8 @@
         "punctuation.definition.comment"
       ],
       "settings": {
-        "foreground": "#A5B0C8"
+        "foreground": "#9AA6C0",
+        "fontStyle": "italic"
       }
     },
     {
@@ -229,7 +230,8 @@
         "storage.modifier"
       ],
       "settings": {
-        "foreground": "#BB9CFF"
+        "foreground": "#BB9CFF",
+        "fontStyle": "italic"
       }
     },
     {
@@ -299,7 +301,7 @@
         "entity.name.tag"
       ],
       "settings": {
-        "foreground": "#BB9CFF"
+        "foreground": "#72BEFF"
       }
     },
     {
@@ -308,7 +310,8 @@
         "entity.other.attribute-name"
       ],
       "settings": {
-        "foreground": "#A897FF"
+        "foreground": "#A897FF",
+        "fontStyle": "italic"
       }
     },
     {
@@ -369,7 +372,7 @@
       ],
       "settings": {
         "foreground": "#BB9CFF",
-        "fontStyle": ""
+        "fontStyle": "italic"
       }
     },
     {
@@ -409,11 +412,20 @@
       "scope": [
         "variable.other.readwrite.js",
         "variable.other.object.js",
-        "variable.other.constant.js",
-        "variable.parameter.js"
+        "variable.other.constant.js"
       ],
       "settings": {
         "foreground": "#E7EDFF",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "JavaScript: parameters",
+      "scope": [
+        "variable.parameter.js"
+      ],
+      "settings": {
+        "foreground": "#F6C177",
         "fontStyle": "italic"
       }
     },
@@ -425,7 +437,7 @@
       ],
       "settings": {
         "foreground": "#69E1D4",
-        "fontStyle": "italic"
+        "fontStyle": ""
       }
     },
     {
@@ -433,7 +445,8 @@
       "scope": [
         "entity.name.type.class.js",
         "entity.name.type.js",
-        "support.class.js"
+        "support.class.js",
+        "support.class.component.js"
       ],
       "settings": {
         "foreground": "#F1D978",
@@ -490,14 +503,36 @@
     "interface": "#F1D978",
     "struct": "#F1D978",
     "typeParameter": "#F1D978",
-    "parameter": "#E7EDFF",
-    "variable": "#E7EDFF",
+    "parameter": {
+      "foreground": "#F6C177",
+      "italic": true
+    },
+    "variable": {
+      "foreground": "#FDE68A",
+      "italic": false
+    },
+    "variable.readonly": {
+      "foreground": "#E7EDFF",
+      "italic": false
+    },
     "property": "#72BEFF",
     "enumMember": "#FFB36B",
-    "function": "#69E1D4",
-    "method": "#69E1D4",
-    "keyword": "#BB9CFF",
-    "comment": "#A5B0C8",
+    "function": {
+      "foreground": "#69E1D4",
+      "italic": false
+    },
+    "method": {
+      "foreground": "#69E1D4",
+      "italic": false
+    },
+    "keyword": {
+      "foreground": "#BB9CFF",
+      "italic": true
+    },
+    "comment": {
+      "foreground": "#9AA6C0",
+      "italic": true
+    },
     "string": "#AAE874",
     "number": "#FFB36B",
     "operator": "#E7EDFF",
@@ -505,15 +540,15 @@
       "strikethrough": true
     },
     "variable:javascript": {
-      "foreground": "#E7EDFF",
-      "italic": true
+      "foreground": "#FDE68A",
+      "italic": false
     },
     "variable.readonly:javascript": {
       "foreground": "#E7EDFF",
-      "italic": true
+      "italic": false
     },
     "parameter:javascript": {
-      "foreground": "#E7EDFF",
+      "foreground": "#F6C177",
       "italic": true
     },
     "property:javascript": {
@@ -526,19 +561,39 @@
     },
     "function:javascript": {
       "foreground": "#69E1D4",
-      "italic": true
+      "italic": false
     },
     "method:javascript": {
       "foreground": "#69E1D4",
-      "italic": true
+      "italic": false
+    },
+    "function.async:javascript": {
+      "foreground": "#5EF2E4",
+      "italic": false,
+      "underline": true
+    },
+    "method.async:javascript": {
+      "foreground": "#5EF2E4",
+      "italic": false,
+      "underline": true
+    },
+    "function.async.defaultLibrary:javascript": {
+      "foreground": "#5EF2E4",
+      "italic": false,
+      "underline": true
+    },
+    "method.async.defaultLibrary:javascript": {
+      "foreground": "#5EF2E4",
+      "italic": false,
+      "underline": true
     },
     "method.defaultLibrary:javascript": {
       "foreground": "#69E1D4",
-      "italic": true
+      "italic": false
     },
     "function.defaultLibrary:javascript": {
       "foreground": "#69E1D4",
-      "italic": true
+      "italic": false
     },
     "class:javascript": {
       "foreground": "#F1D978",

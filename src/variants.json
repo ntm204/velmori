@@ -24,7 +24,11 @@
       "type": "#855600",
       "error": "#A01028",
       "warning": "#624000",
-      "variable": "#6200C8"
+      "variable": "#6200C8",
+      "mutableVar": "#4B009E",
+      "parameter": "#7A3200",
+      "comment": "#505865",
+      "asyncFn": "#8A003A"
     }
   },
   {

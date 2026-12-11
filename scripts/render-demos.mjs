@@ -4,6 +4,7 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
+import { semanticStyle } from "./semantic-style.mjs";
 import textmate from "vscode-textmate";
 import oniguruma from "vscode-oniguruma";
 const require = createRequire(import.meta.url);
@@ -112,6 +113,7 @@ for (const variant of variants) {
       fg: colors["editor.foreground"],
       italic: false,
       bold: false,
+      underline: false,
     }));
     for (let i = 0; i < result.tokens.length; i += 2) {
       const start = result.tokens[i],
@@ -123,6 +125,7 @@ for (const variant of variants) {
           fg: colorMap[(meta >>> 15) & 511],
           italic: !!(font & 1),
           bold: !!(font & 2),
+          underline: !!(font & 4),
         };
     }
     rows.push(cells);
@@ -131,18 +134,11 @@ for (const variant of variants) {
     const [start, length, encoded] = spans.slice(i, i + 3),
       type = types[(encoded >> 8) - 1],
       position = sourceFile.getLineAndCharacterOfPosition(start);
-    let rule = theme.semanticTokenColors[type];
-    rule = typeof rule === "string" ? { foreground: rule } : { ...rule };
-    for (const selector of [
-      `${type}:javascript`,
-      ...mods
-        .filter((_, bit) => (encoded & (1 << bit)) !== 0)
-        .map((m) => `${type}.${m}:javascript`),
-    ]) {
-      const v = theme.semanticTokenColors[selector];
-      if (typeof v === "string") rule.foreground = v;
-      else if (v) Object.assign(rule, v);
-    }
+    const rule = semanticStyle(
+      theme.semanticTokenColors,
+      type,
+      mods.filter((_, bit) => (encoded & (1 << bit)) !== 0),
+    );
     const cells = rows[position.line];
     if (!cells) continue;
     for (
@@ -153,6 +149,7 @@ for (const variant of variants) {
       if (rule.foreground) cells[j].fg = rule.foreground;
       if (rule.italic !== undefined) cells[j].italic = rule.italic;
       if (rule.bold !== undefined) cells[j].bold = rule.bold;
+      if (rule.underline !== undefined) cells[j].underline = rule.underline;
     }
   }
   let html = "";
@@ -164,7 +161,7 @@ for (const variant of variants) {
         key = JSON.stringify(cells[j]);
       while (j < cells.length && JSON.stringify(cells[j]) === key) j++;
       const s = cells[start];
-      content += `<span style="color:${s.fg};font-style:${s.italic ? "italic" : "normal"};font-weight:${s.bold ? "700" : "400"}">${escape(lines[i].slice(start, j))}</span>`;
+      content += `<span style="color:${s.fg};font-style:${s.italic ? "italic" : "normal"};font-weight:${s.bold ? "700" : "400"};text-decoration:${s.underline ? "underline" : "none"}">${escape(lines[i].slice(start, j))}</span>`;
     }
     html += `<div class="line"><span class="number">${i + 1}</span><span class="code">${content || " "}</span></div>`;
   }

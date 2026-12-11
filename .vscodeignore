@@ -13,3 +13,4 @@ release-readiness.json
 .gitattributes
 .prettierignore
 **/*.vsix
+comparison.html

@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { semanticStyle } from "./semantic-style.mjs";
 const require = createRequire(import.meta.url);
 assert(process.argv[2], "Pass absolute path to typescript.js");
 const ts = require(process.argv[2]);
@@ -18,7 +19,15 @@ console.log(plain, member.name);
 const doubled = [1, 2].map(value => value * 2).filter(value => value > 1);
 console.log(doubled);
 const labels = [{ name: 'Ada' }].map(label);
-console.log(labels);`;
+console.log(labels);
+let tally = 0;
+tally += 1;
+async function fetchMember(id) { return { id }; }
+class Api { async load(id) { return fetchMember(id); } }
+const asyncLabel = async (id) => fetchMember(id);
+fetchMember(tally);
+new Api().load(tally);
+asyncLabel(tally);`;
 const host = {
   getScriptFileNames: () => [file],
   getScriptVersion: () => "1",
@@ -76,7 +85,7 @@ for (let i = 0; i < result.spans.length; i += 3) {
     modifiers: modifiers.filter((_, bit) => (encoded & (1 << bit)) !== 0),
   });
 }
-// Modifier-specific selectors share the corresponding JavaScript role style.
+// Check actual language-service roles, including readonly and async modifiers.
 const variants = JSON.parse(
   await readFile(new URL("src/variants.json", root), "utf8"),
 );
@@ -87,14 +96,22 @@ for (const variant of variants) {
   const p = { ...base, ...variant.overrides };
   const expectations = {
     MemberStore: ["class", p.type, false],
-    label: ["function", p.function, true],
-    save: ["method", p.function, true],
-    plain: ["variable", p.variable, true],
-    map: ["method", p.function, true],
-    filter: ["method", p.function, true],
+    label: ["function", p.function, false],
+    save: ["method", p.function, false],
+    plain: ["variable", p.variable, false],
+    map: ["method", p.function, false],
+    filter: ["method", p.function, false],
+    tally: ["variable", p.mutableVar, false],
+    value: ["parameter", p.parameter, true],
+    fetchMember: ["function", p.asyncFn, false, true],
+    load: ["method", p.asyncFn, false, true],
+    // This service classifies async arrow bindings without the async modifier.
+    asyncLabel: ["function", p.function, false],
   };
   const theme = JSON.parse(await readFile(new URL(variant.path, root), "utf8"));
-  for (const [text, [type, color, italic]] of Object.entries(expectations)) {
+  for (const [text, [type, color, italic, underline = false]] of Object.entries(
+    expectations,
+  )) {
     const matches = tokens.filter((t) => t.text === text);
     assert(
       matches.length >= (["map", "filter"].includes(text) ? 1 : 2),
@@ -102,29 +119,20 @@ for (const variant of variants) {
     );
     for (const token of matches) {
       assert.equal(token.type, type, JSON.stringify(token));
-      const selector = `${type}:javascript`;
-      const style = theme.semanticTokenColors[selector];
+      const selector = `${text}: ${type}.${token.modifiers.join(".")}:javascript`;
+      const style = semanticStyle(
+        theme.semanticTokenColors,
+        type,
+        token.modifiers,
+      );
       assert.equal(style.foreground, color, selector);
       assert.equal(style.italic, italic, selector);
-      for (const modifier of token.modifiers) {
-        const specific =
-          theme.semanticTokenColors[`${type}.${modifier}:javascript`];
-        if (specific)
-          assert.deepEqual(
-            specific,
-            style,
-            `Modifier changes role style: ${type}.${modifier}`,
-          );
-      }
-      if (
-        token.modifiers.includes("readonly") &&
-        ["variable", "property"].includes(type)
-      ) {
-        assert.deepEqual(
-          theme.semanticTokenColors[`${type}.readonly:javascript`],
-          style,
-        );
-      }
+      assert.equal(style.underline ?? false, underline, selector);
+      if (underline) assert(token.modifiers.includes("async"), selector);
+      if (text === "plain")
+        assert(token.modifiers.includes("readonly"), selector);
+      if (text === "tally")
+        assert(!token.modifiers.includes("readonly"), selector);
     }
   }
   assert.notEqual(
@@ -137,7 +145,7 @@ let report = `# Semantic classification audit\n\nTypeScript language service ${t
 for (const token of tokens)
   report += `| ${token.text} | ${token.type} | ${token.modifiers.join(", ")} |\n`;
 report +=
-  "\nChecked declaration/reference classification and style for arrow binding label, class MemberStore, method save and const plain. User overrides, extension decorations and actual rendered font remain outside this test.\n";
+  "\nChecked declaration/reference styles for const/let bindings, parameters, callbacks, async declarations and async methods. This service does not emit the async modifier on the async arrow binding in this fixture; it retains the normal function style. User overrides, extension decorations and actual rendered font remain outside this test.\n";
 await mkdir(new URL("artifacts/reports/", root), { recursive: true });
 await writeFile(new URL("artifacts/reports/SEMANTIC-AUDIT.md", root), report);
 service.dispose();
