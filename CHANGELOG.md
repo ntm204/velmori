@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.15
+
+- Velmori icon and matching Marketplace banner.
+
 ## 0.0.14
 
 - Velmori Deep and Velmori Light for JavaScript.
