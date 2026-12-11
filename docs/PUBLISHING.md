@@ -8,7 +8,7 @@
 | Author | tuaninhit |
 | Themes | Velmori Deep, Velmori Light |
 | Scope | JavaScript .js, .mjs, .cjs |
-| Publisher | tuaninhit; ownership verification required |
+| Publisher | tuanminhit; owner access confirmed in Marketplace management |
 | Repository | https://github.com/ntm204/velmori |
 | Bug reports | https://github.com/ntm204/velmori/issues |
 | Icon | Original PNG Marketplace icon required |
