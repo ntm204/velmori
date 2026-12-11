@@ -6,6 +6,11 @@
   "version": "0.0.14",
   "publisher": "tuanminhit",
   "author": "tuaninhit",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#0C0E12",
+    "theme": "dark"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/ntm204/velmori.git"

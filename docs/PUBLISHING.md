@@ -11,7 +11,7 @@
 | Publisher | tuanminhit; owner access confirmed in Marketplace management |
 | Repository | https://github.com/ntm204/velmori |
 | Bug reports | https://github.com/ntm204/velmori/issues |
-| Icon | Original PNG Marketplace icon required |
+| Icon | media/icon.png; Velmori V mark |
 | README demos | media/deep.png and media/light.png; accurately labeled rendered previews |
 | Screenshots | Actual VS Code screenshots required for the manual release QA record |
 | Compatibility | VS Code ^1.85.0 is declared; minimum-version visual QA required |
@@ -25,7 +25,7 @@ Quiet Light workbench colors are covered by the Microsoft MIT notice in THIRD-PA
 ## Release procedure
 
 1. Verify publisher ownership and product identity.
-2. Verify repository/bugs URLs and provide the original PNG icon.
+2. Verify repository/bugs URLs, icon and README images.
 3. Confirm public distribution terms in LICENSE and manifest.
 4. Complete manual QA and actual screenshots; record results.
 5. Set readiness flags only when supported by the release evidence.
